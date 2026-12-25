@@ -1,370 +1,101 @@
-<html>
-  <head>
-    <title>Laboratório Hacker de Campinas</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noruega</title>
+
     <style>
-      #contents {
-        margin-left: 184px;
-        padding-left: 16px;
-        padding-right: 100px;
-        position: absolute;
-        top: 0px;
-        font-family: sans-serif;
-        background: #e0eae5;
-        border-left: 2px solid #a0aaa5;
-        max-width: 800px;
-      }
-      #onibus {
-      	columns: 2;
-      }
-      .oque {
-        border-top: 2px solid #b0bab5;
-        border-left: 2px solid #b0bab5;
-        border-bottom: 2px solid #fff;
-        border-right: 2px solid #fff;
-        background: #c0cac5;
-        padding: 8px;
-      }
-      #logo {
-        position: fixed;
-        top: 32px;
-        padding-left: 24px;
-      }
-      body {
-        /* https://heropatterns.com/ */
-        background-color: #d0dad5;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 304 304' width='304' height='304'%3E%3Cpath fill='%23a3bdb0' fill-opacity='0.35' d='M44.1 224a5 5 0 1 1 0 2H0v-2h44.1zm160 48a5 5 0 1 1 0 2H82v-2h122.1zm57.8-46a5 5 0 1 1 0-2H304v2h-42.1zm0 16a5 5 0 1 1 0-2H304v2h-42.1zm6.2-114a5 5 0 1 1 0 2h-86.2a5 5 0 1 1 0-2h86.2zm-256-48a5 5 0 1 1 0 2H0v-2h12.1zm185.8 34a5 5 0 1 1 0-2h86.2a5 5 0 1 1 0 2h-86.2zM258 12.1a5 5 0 1 1-2 0V0h2v12.1zm-64 208a5 5 0 1 1-2 0v-54.2a5 5 0 1 1 2 0v54.2zm48-198.2V80h62v2h-64V21.9a5 5 0 1 1 2 0zm16 16V64h46v2h-48V37.9a5 5 0 1 1 2 0zm-128 96V208h16v12.1a5 5 0 1 1-2 0V210h-16v-76.1a5 5 0 1 1 2 0zm-5.9-21.9a5 5 0 1 1 0 2H114v48H85.9a5 5 0 1 1 0-2H112v-48h12.1zm-6.2 130a5 5 0 1 1 0-2H176v-74.1a5 5 0 1 1 2 0V242h-60.1zm-16-64a5 5 0 1 1 0-2H114v48h10.1a5 5 0 1 1 0 2H112v-48h-10.1zM66 284.1a5 5 0 1 1-2 0V274H50v30h-2v-32h18v12.1zM236.1 176a5 5 0 1 1 0 2H226v94h48v32h-2v-30h-48v-98h12.1zm25.8-30a5 5 0 1 1 0-2H274v44.1a5 5 0 1 1-2 0V146h-10.1zm-64 96a5 5 0 1 1 0-2H208v-80h16v-14h-42.1a5 5 0 1 1 0-2H226v18h-16v80h-12.1zm86.2-210a5 5 0 1 1 0 2H272V0h2v32h10.1zM98 101.9V146H53.9a5 5 0 1 1 0-2H96v-42.1a5 5 0 1 1 2 0zM53.9 34a5 5 0 1 1 0-2H80V0h2v34H53.9zm60.1 3.9V66H82v64H69.9a5 5 0 1 1 0-2H80V64h32V37.9a5 5 0 1 1 2 0zM101.9 82a5 5 0 1 1 0-2H128V37.9a5 5 0 1 1 2 0V82h-28.1zm16-64a5 5 0 1 1 0-2H146v44.1a5 5 0 1 1-2 0V18h-26.1zm102.2 270a5 5 0 1 1 0 2H98v14h-2v-16h124.1zM242 149.9V160h16v34h-16v62h48v48h-2v-46h-48v-66h16v-30h-16v-12.1a5 5 0 1 1 2 0zM53.9 18a5 5 0 1 1 0-2H64V2H48V0h18v18H53.9zm112 32a5 5 0 1 1 0-2H192V0h50v2h-48v48h-28.1zm-48-48a5 5 0 0 1-9.8-2h2.07a3 3 0 1 0 5.66 0H178v34h-18V21.9a5 5 0 1 1 2 0V32h14V2h-58.1zm0 96a5 5 0 1 1 0-2H137l32-32h39V21.9a5 5 0 1 1 2 0V66h-40.17l-32 32H117.9zm28.1 90.1a5 5 0 1 1-2 0v-76.51L175.59 80H224V21.9a5 5 0 1 1 2 0V82h-49.59L146 112.41v75.69zm16 32a5 5 0 1 1-2 0v-99.51L184.59 96H300.1a5 5 0 0 1 3.9-3.9v2.07a3 3 0 0 0 0 5.66v2.07a5 5 0 0 1-3.9-3.9H185.41L162 121.41v98.69zm-144-64a5 5 0 1 1-2 0v-3.51l48-48V48h32V0h2v50H66v55.41l-48 48v2.69zM50 53.9v43.51l-48 48V208h26.1a5 5 0 1 1 0 2H0v-65.41l48-48V53.9a5 5 0 1 1 2 0zm-16 16V89.41l-34 34v-2.82l32-32V69.9a5 5 0 1 1 2 0zM12.1 32a5 5 0 1 1 0 2H9.41L0 43.41V40.6L8.59 32h3.51zm265.8 18a5 5 0 1 1 0-2h18.69l7.41-7.41v2.82L297.41 50H277.9zm-16 160a5 5 0 1 1 0-2H288v-71.41l16-16v2.82l-14 14V210h-28.1zm-208 32a5 5 0 1 1 0-2H64v-22.59L40.59 194H21.9a5 5 0 1 1 0-2H41.41L66 216.59V242H53.9zm150.2 14a5 5 0 1 1 0 2H96v-56.6L56.6 162H37.9a5 5 0 1 1 0-2h19.5L98 200.6V256h106.1zm-150.2 2a5 5 0 1 1 0-2H80v-46.59L48.59 178H21.9a5 5 0 1 1 0-2H49.41L82 208.59V258H53.9zM34 39.8v1.61L9.41 66H0v-2h8.59L32 40.59V0h2v39.8zM2 300.1a5 5 0 0 1 3.9 3.9H3.83A3 3 0 0 0 0 302.17V256h18v48h-2v-46H2v42.1zM34 241v63h-2v-62H0v-2h34v1zM17 18H0v-2h16V0h2v18h-1zm273-2h14v2h-16V0h2v16zm-32 273v15h-2v-14h-14v14h-2v-16h18v1zM0 92.1A5.02 5.02 0 0 1 6 97a5 5 0 0 1-6 4.9v-2.07a3 3 0 1 0 0-5.66V92.1zM80 272h2v32h-2v-32zm37.9 32h-2.07a3 3 0 0 0-5.66 0h-2.07a5 5 0 0 1 9.8 0zM5.9 0A5.02 5.02 0 0 1 0 5.9V3.83A3 3 0 0 0 3.83 0H5.9zm294.2 0h2.07A3 3 0 0 0 304 3.83V5.9a5 5 0 0 1-3.9-5.9zm3.9 300.1v2.07a3 3 0 0 0-1.83 1.83h-2.07a5 5 0 0 1 3.9-3.9zM97 100a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-48 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 48a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 96a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-144a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-96 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm96 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-32 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM49 36a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-32 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM33 68a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-48a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 240a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm80-176a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 48a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm112 176a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-16 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 180a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0-32a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 84a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm32 64a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm16-16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'%3E%3C/path%3E%3C/svg%3E");
-      }
-      /* Copiado do site da tosconf */
-      .gallery {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-
-          margin: 2em;
-          margin-top: 0;
-          gap: 1em;
-      }
-
-      .gallery > * {
-          max-width: 18em; /* section max-width / 3 - margins */
-      }
-
-      .polaroid.gallery {
-          float: right;
-          max-width: 17em;
-          gap: 0;
-      }
-
-      .polaroid.gallery > * {
-          margin: 1em;
-          width: calc(33% - 0.5em);
-          margin: 0.25em;
-      }
-
-      .polaroid.gallery > * {
-          aspect-ratio: 35/42;
-          transform: rotate(-5deg);
-          box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
-      }
-
-      .polaroid.gallery svg {
-          width: 100%;
-      }
-
-      .polaroid.gallery > a[href] {
-          --img: attr(href url);
-      }
-
-      .polaroid.gallery > *:nth-child(odd) {
-          transform: rotate(7deg);
-      }
-
-      .polaroid.gallery > *:nth-child(1) {
-          transform: rotate(3deg);
-      }
-      @media all and (max-width:900px) {
-         .polaroid.gallery {
-              float: unset;
-              margin-left: auto;
-              margin-right: auto;
-         }
-      }
-      @media all and (max-width:780px) {
-         #contents {
-            margin-left: 0;
-            margin-right: 0;
-            padding-left: 4px;
-            padding-right: 4px;
-            top: 140px;
-            width: calc(100% - 12px);
-            border-left: none;
-         }
-         #lhc {
-            text-align: center;
-         }
-         #onibus {
-            columns: 1;
-         }
-         #casa {
-            width: 40%;
-         }
-         body {
-            border: 0;
-            padding: 0;
+        * {
             margin: 0;
-         }
-      }
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-      #espacos-online li {
-        list-style-type: none;
-        line-height: 2;
-      }
+        body {
+            min-height: 100vh;
+            background: #050505;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .gif {
+            width: 220px;
+            height: auto;
+            display: block;
+            margin-bottom: 28px;
+        }
+
+        .message {
+            color: #bdbdbd;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            display: flex;
+            gap: 7px;
+        }
+
+        .red {
+            color: #8b1515;
+            font-weight: 600;
+        }
+
+        .white {
+            color: #f5f5f5;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .gif {
+                width: 180px;
+            }
+
+            .message {
+                font-size: 13px;
+            }
+        }
     </style>
-  </head>
-  <body>
-    <img src="lhc.png" id="logo">
-    <div id="contents">
-      <h1 id="lhc">Laboratório Hacker de Campinas</h1>
-      <p class="oque"> O LHC é um <a
-        href="https://pt.wikipedia.org/wiki/Hackerspace"><strong>hackerspace</strong></a>
-        em Campinas/SP que fornece um <i>espaço aberto</i> e <i>comunitário</i> para que
-      pessoas possam <i>desenvolver</i> seus projetos e <i>reunir</i> suas comunidades nas mais diversas
-      áreas &mdash; tais como a eletrônica, a robótica, a mecânica, a computação,
-      os jogos, a culinária, as artes, ou o que mais a criatividade e o espaço
-      físico disponível permitir.  <a href="#quandoir">Venha nos visitar!</a> </p>
+</head>
 
-      <h2>O que tem lá?</h2>
+<body>
 
-      <section class="polaroid gallery">
-        <!-- neither Chrome nor WebKit seem to render a foreignObject within a <use>d SVG fragment :( -->
-        <!-- we'll have to live with this instead: -->
-        <a href="alien.jpg">
-          <svg viewBox="0 0 35 42">
-            <rect width="35" height="42" fill="#e0e2dc"/>
-            <image href="alien.jpg" width="31" height="31" x="2" y="2" preserveAspectRatio="xMidYMid slice"/>
-          </svg>
-        </a>
+    <main class="container">
 
-        <a href="fj.jpg">
-          <svg viewBox="0 0 35 42">
-            <rect width="35" height="42" fill="#e0e2dc"/>
-            <image href="fj.jpg" width="31" height="31" x="2" y="2" preserveAspectRatio="xMidYMid slice"/>
-          </svg>
-        </a>
+        <img
+            class="gif"
+            src="https://media1.tenor.com/m/waAcj1Kt9-AAAAAd/cat-cat-meme.gif"
+            alt="Cat GIF"
+        >
 
-        <a href="pizza.jpg">
-          <svg viewBox="0 0 35 42">
-            <rect width="35" height="42" fill="#e0e2dc"/>
-            <image href="pizza.jpg" width="31" height="31" x="2" y="2" preserveAspectRatio="xMidYMid slice"/>
-          </svg>
-        </a>
+        <p class="message">
+            "You were never in control. You just didn't know it yet."
+        </p>
 
-        <a href="reuniao2025.jpg">
-          <svg viewBox="0 0 35 42">
-            <rect width="35" height="42" fill="#e0e2dc"/>
-            <image href="reuniao2025.jpg" width="31" height="31" x="2" y="2" preserveAspectRatio="xMidYMid slice"/>
-          </svg>
-        </a>
+        <div class="signature">
+            <span class="red">Hacked by:</span>
+            <span class="white">Noruega</span>
+        </div>
 
-        <a href="camiseta.jpg">
-          <svg viewBox="0 0 35 42">
-            <rect width="35" height="42" fill="#e0e2dc"/>
-            <image href="camiseta.jpg" width="31" height="31" x="2" y="2" preserveAspectRatio="xMidYMid slice"/>
-          </svg>
-        </a>
-      </section>
-      <p>Temos um <a href="https://discourse.lhc.net.br/c/hackerspace/eletronica/10">laboratório de eletrônica</a>,
-        uma <a href="https://discourse.lhc.net.br/c/discussao/marcenaria/9">marcenaria</a>,
-        biblioteca técnica, equipamentos para serralheria e fabricação de
-        cerveja, <a href="https://discourse.lhc.net.br/c/discussao/impressao-3d/13">impressão 3D</a> e usinagem CNC, além de espaço para
-        socialização e <a href="#eventos">pequenos eventos</a>.
-      </p>
-      <p>Toda a infraestrutura é <a href="#comoapoiar">mantida voluntariamente</a> pelas pessoas
-       associadas, tanto financeiramente, quanto com todas as tarefas
-       admnistrativas, manutenção de equipamentos, etc.
-      </p>
-      <p>Qualquer pessoa associada tem o direito de influenciar o
-        espaço e trazer equipamentos para conduzir seus
-        <a href="https://discourse.lhc.net.br/c/projetos/5">projetos</a>.
-      </p>
-      <h2 id="quandoir">Quando ir?</h2>
-      <p style="float: right; margin-left: 24px; text-align: center">
-           <img id="spaceapi-icon" src="closed.png" alt="padlock"><br>
-           Estamos <a href="https://mapall.space/heatmap/show.php?id=Laboratorio+Hacker+de+Campinas"><b id="spaceapi-state">fechados</b></a>
-      </p>
-      <p>Quem se associa ao LHC tem <b>acesso 24h</b> e pode ir <b>quando quiser</b>;
-        quem não for associado, precisa ir quando alguma pessoa associada estiver
-        por lá.  O jeito mais fácil de saber quando vai ter gente lá para
-        conhecer o espaço é <a href="https://eventos.lhc.net.br">participar de algum evento</a>,
-        ou perguntar em <a href="#grupos">um dos grupos online</a>.
-      </p>
+    </main>
 
-      <p class="oque">Não é necessário se <a href="#associar">associar</a>
-       para participar ou <a
-       href="https://discourse.lhc.net.br/t/como-organizar-um-evento-no-lhc/985">conduzir
-       um evento</a>!  Com poucas exceções, todos nossos eventos são
-       gratuitos.</p>
-
-      <h3 id="eventos">Próximos eventos</h3>
-      <gancio-events baseurl="https://eventos.lhc.net.br" title="Próximas Atividades" show_recurrent="true" maxlength="4" sidebar="false" theme="light"></gancio-events>
-
-      <p style="text-align: center">📅 <a href="https://discourse.lhc.net.br/t/adicionar-a-agenda-de-eventos-do-lhc-em-aplicativos-de-calend%C3%A1rio/901">Adicione a agenda do LHC no seu calendário!</a></p>
-      
-      <h2>Como chegar?</h2>
-      <h3>Espaço físico</h3>
-        <img id="casa" style="float: right" src="casa.jpg">
-      <p>
-      <address>
-        <a href="https://osm.org/go/M~2UnXagN--?layers=P&m=&node=2338684003">Rua Araribóia, 121</a><br>
-        Ponte Preta, Campinas - SP<br>
-        13041-350
-      </address>
-    </p>
-    <section id="espacos-online">
-      <h3 id="grupos">Espaços online</h3>
-      <p>
-        Nosso foco é sempre em interações presenciais. Mas temos uma presença online para que a comunidade possa se comunicar, documentar, acompanhar e participar de nossos projetos mesmo que remotamente.
-      </p>
-      <p>
-      <ul>
-        <li>
-          <img src="icones/discourse.svg" />
-          <a href="https://discourse.lhc.net.br">Fórum de Discussão</a>, com fotos de <a href="https://discourse.lhc.net.br/c/eventos/8">eventos anteriores</a>, <a href="https://discourse.lhc.net.br/c/projetos/5">projetos</a>, <a href="https://discourse.lhc.net.br/c/reunioes/7">reuniões</a>, <a href="https://discourse.lhc.net.br/categories">etc.</a>
-        </li>
-        <li>
-          <img src="icones/whatsapp.svg" />
-          <a href="https://chat.whatsapp.com/I8yxVYyjOyQAmYrUYL27fw">WhatsApp</a></li>
-        <li>
-          <img src="icones/telegram.svg" />
-          <a href="https://t.me/lhc_campinas">Telegram</a>
-        </li>
-        <li>
-          <img src="icones/mastodon.svg" />
-          <a href="https://mastodon.com.br/@lhc">Mastodon</a>
-        </li>
-        <li>
-          <img src="icones/peertube.svg" />
-          <a href="https://peertube.lhc.net.br">Peertube</a>
-        </li>
-        <li>
-          <img src="icones/instagram.svg" />
-          <a href="https://www.instagram.com/lhcnetbr/">Instagram</a>
-        </li>
-        <li>
-          <img src="icones/linkedin.svg" />
-          <a href="https://br.linkedin.com/company/laboratorio-hacker-de-campinas">LinkedIn</a>
-        </li>
-        <li>
-          <img src="icones/email.svg" />
-          <a href="mailto:contato@lhc.net.br">E-mail</a>
-        </li>
-      </ul>
-      </p>
-    </section>
-      <h3>Chegando de ônibus</h3>
-      <p>
-      <ul id="onibus">
-        <li>
-          Vindo do <b>Terminal Central</b>
-          <ul>
-            <li>Linhas municipais: <a href="http://www.emdec.com.br/itinerarios/?linha=173&sentido=1">173</a>,
-               <a href="http://www.emdec.com.br/itinerarios/?linha=253&sentido=1">253</a>,
-               <a href="http://www.emdec.com.br/itinerarios/?linha=341&sentido=1">341</a>,
-               <a href="http://www.emdec.com.br/itinerarios/?linha=342&sentido=1">342</a>,
-               <a href="http://www.emdec.com.br/itinerarios/?linha=349&sentido=1">349</a>,
-               <a href="http://www.emdec.com.br/itinerarios/?linha=366&sentido=1">366</a></li>
-            <li>Linhas intermunicipais: 674, 677DV1</li>
-            <li>Desembarcar na <a href="https://www.google.com/maps/dir/Av.+da+Saudade,+664+-+Pte.+Preta,+Campinas+-+SP,+13041-670,+Brazil/LHC+-+Laborat%C3%B3rio+Hacker+de+Campinas+-+Rua+Ararib%C3%B3ia+-+Ponte+Preta,+Campinas+-+State+of+S%C3%A3o+Paulo,+Brazil/@-22.9183981,-47.0559396,1290m/data=!3m2!1e3!4b1!4m14!4m13!1m5!1m1!1s0x94c8cf2dc5953d8b:0xa0b641b97b852296!2m2!1d-47.0541964!2d-22.9188155!1m5!1m1!1s0x94c8c8bd9cd7e303:0xa35e6b3cb278ea02!2m2!1d-47.0524958!2d-22.9177981!3e2?entry=ttu&g_ep=EgoyMDI1MDMwNC4wIKXMDSoJLDEwMjExNDUzSAFQAw%3D%3D">Av. da Saudade, 664</a></li>
-          </ul>
-        </li>
-        <li>
-          Vindo da <b>Rodoviária</b>
-          <ul>
-            <li>Linhas municipais:
-            	<a href="http://www.emdec.com.br/itinerarios/?linha=349&sentido=1">349</a>,
-            	<a href="http://www.emdec.com.br/itinerarios/?linha=366&sentido=1">366</a></li>
-            <li>Linhas intermunicipais: 674, 674VP2, 677DV1</li>
-            <li>Desembarcar na <a href="https://www.google.com/maps/dir/Av.+da+Saudade,+716+-+Pte.+Preta,+Campinas+-+SP,+13041-670,+Brazil/LHC+-+Laborat%C3%B3rio+Hacker+de+Campinas+-+Rua+Ararib%C3%B3ia+-+Ponte+Preta,+Campinas+-+State+of+S%C3%A3o+Paulo,+Brazil/@-22.9188694,-47.0556843,1290m/data=!3m2!1e3!4b1!4m14!4m13!1m5!1m1!1s0x94c8cf2c28a5b823:0x6c52de6b08999595!2m2!1d-47.0536967!2d-22.9199172!1m5!1m1!1s0x94c8c8bd9cd7e303:0xa35e6b3cb278ea02!2m2!1d-47.0524958!2d-22.9177981!3e2?entry=ttu&g_ep=EgoyMDI1MDMwNC4wIKXMDSoJLDEwMjExNDUzSAFQAw%3D%3D">Av. da Saudade, 716</a></li>
-          </ul>
-        </li>
-        <li>
-          Vindo do <b>Centro</b>
-          <ul>
-            <li>Linhas municipais: <a href="http://www.emdec.com.br/itinerarios/?linha=342&sentido=1">342</a></li>
-            <li>Desembarcar na <a href="https://www.google.com/maps/dir/Av.+da+Saudade,+664+-+Pte.+Preta,+Campinas+-+SP,+13041-670,+Brazil/LHC+-+Laborat%C3%B3rio+Hacker+de+Campinas+-+Rua+Ararib%C3%B3ia+-+Ponte+Preta,+Campinas+-+State+of+S%C3%A3o+Paulo,+Brazil/@-22.9183981,-47.0559396,1290m/data=!3m2!1e3!4b1!4m14!4m13!1m5!1m1!1s0x94c8cf2dc5953d8b:0xa0b641b97b852296!2m2!1d-47.0541964!2d-22.9188155!1m5!1m1!1s0x94c8c8bd9cd7e303:0xa35e6b3cb278ea02!2m2!1d-47.0524958!2d-22.9177981!3e2?entry=ttu&g_ep=EgoyMDI1MDMwNC4wIKXMDSoJLDEwMjExNDUzSAFQAw%3D%3D">Av. da Saudade, 664</a></li>
-          </ul>
-        </li>
-        <li>
-          Aplicativos e sites úteis
-          <ul>
-            <li><a href="https://portal.emdec.com.br/consultalinha/">Consulta de linhas municipais (EMDEC)</a></li>
-            <li><a href="https://www.cittamobi.com.br/">CittaMobi</a></li>
-            <li><a href="https://moovitapp.com/">Moovit</a></li>
-          </ul>
-        </li>
-      </ul>
-      </p>
-      <h2 id="comoapoiar">Quem mantém o espaço? Como apoiar?</h2>
-      <p style="float: right; margin-left: 24px" class="oque">
-        <table>
-          <tr><td style="text-align: right">Aluguel:</td><td style="text-align: right">R$ 1913,35</td></tr>
-          <tr><td style="text-align: right">Conta de luz:</td><td style="text-align: right">R$ 346,80</td></tr>
-          <tr><td style="text-align: right">Conta de água:</td><td style="text-align: right">R$ 86,69</td></tr>
-          <tr><td style="text-align: right">Internet:</td><td style="text-align: right">R$ 144,82</td></tr>
-          <tr><td style="text-align: right">Serviços Contábeis:</td><td style="text-align: right">R$ 540,00</td></tr>
-          <tr><td style="text-align: right">Total <i>mensal</i> estimado:</td><td style="text-align: right; border-top: 1px solid black">R$ ~3031,66</td></tr>
-          <tr><td style="text-align: right">Total <i>diário</i> estimado:</td><td style="text-align: right">R$ ~101,05</td></tr>
-        </table>
-      </p>
-
-      <p>O espaço é mantido financeiramente pelas mensalidades de pessoas associadas, e por doações.
-      Temos um custo fixo mensal de aproximadamente R$3031,66, e dependemos de pessoas como você para
-       mantermos nossas portas abertas.
-      </p>
-
-      <p id="associar">Quem se associa, além de acesso 24h ao espaço, com tudo que é
-        oferecido, também têm direito de voto em nossas assembléias, de
-        trazer amigos ao espaço, e um lugar para guardar os pertences.  <a
-        href="https://discourse.lhc.net.br/t/associe-se/1140">Leia mais sobre a associação ao LHC</a>.
-      </p>
-      <p>Também recebemos doações em forma de dinheiro e equipamentos, tanto de
-        pessoas físicas, quanto jurídicas. <a href="https://discourse.lhc.net.br/t/doacoes/1142">Leia mais sobre doações</a>.
-      </p>
-
-      <h2>Estatuto, Regimento Interno, e Código de Conduta</h2>
-      <p>Toda a participação no espaço, tanto pessoalmente quanto virtualmente,
-        está regida pelo nosso Código de Conduta e demais documentos. Levamos
-        isso a sério.
-      </p>
-      <ul>
-        <li><a href="https://github.com/lhc/estatuto/blob/master/src/estatuto.md">Estatuto</a></li>
-        <li><a href="https://github.com/lhc/estatuto/blob/master/src/regimento_interno.md">Regimento Interno</a></li>
-        <li><a href="https://github.com/lhc/estatuto/blob/master/src/codigo_conduta.md">Código de Conduta</a></li>
-      </ul>
-      <p style="text-align: center; font-size: 80%; padding: 42px">
-      <img src="capy.png" style="width: 32px"><br>
-      <a href="https://github.com/lhc/pagina-inicial">Código fonte</a>&nbsp;&middot;&nbsp;&copy; 2025 Laboratório Hacker de Campinas
-      </p>
-    </div>
-    <script src="https://eventos.lhc.net.br/gancio-events.es.js"></script>
-    <script>
-     let atualiza = () => {
-       fetch('https://status.lhc.net.br')
-       .then(T => T.json())
-       .then(s => {
-          if (s.state.open) {
-            document.getElementById("spaceapi-icon").src = "open.png";
-            document.getElementById("spaceapi-state").innerHTML = "abertos";
-          } else {
-            document.getElementById("spaceapi-icon").src = "closed.png";
-            document.getElementById("spaceapi-state").innerHTML = "fechados";
-          }
-          setTimeout(atualiza, 5 * 60 * 1000);
-       });
-     };
-     atualiza();
-    </script>
-  </body>
+</body>
 </html>
